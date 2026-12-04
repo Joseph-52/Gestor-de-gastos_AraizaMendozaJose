@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Tag;
+use Database\Factories\TransaccionFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Transaccion extends Model
 {
-    /** @use HasFactory<\Database\Factories\TransaccionFactory> */
+    /** @use HasFactory<TransaccionFactory> */
     use HasFactory;
 }
