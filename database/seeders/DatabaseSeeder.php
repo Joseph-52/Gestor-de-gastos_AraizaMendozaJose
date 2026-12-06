@@ -13,7 +13,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         User::firstOrCreate(
-            ['email' => 'test@example.com'],
+            ['email' => 'jopeafxd@gmail.com'],
             [
                 'name' => 'Test User',
                 'password' => bcrypt('password'),

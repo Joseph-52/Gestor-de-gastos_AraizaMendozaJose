@@ -45,7 +45,7 @@ class TransaccionController extends Controller
     {
         $validated = $request->validate([
             'titulo' => ['required', 'string', 'max:255'],
-            'descripcion' => ['nullable', 'string', 'max:1000'],
+            'descripcion' => ['required', 'string', 'max:1000'],
             'monto' => ['required', 'numeric', 'min:0.01', 'max:99999999.99'],
             'fecha' => ['required', 'date'],
             'forma_pago' => ['required', 'in:efectivo,credito,debito'],
@@ -111,7 +111,7 @@ class TransaccionController extends Controller
 
         $validated = $request->validate([
             'titulo' => ['required', 'string', 'max:255'],
-            'descripcion' => ['nullable', 'string', 'max:1000'],
+            'descripcion' => ['required', 'string', 'max:1000'],
             'monto' => ['required', 'numeric', 'min:0.01', 'max:99999999.99'],
             'fecha' => ['required', 'date'],
             'forma_pago' => ['required', 'in:efectivo,credito,debito'],

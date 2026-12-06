@@ -10,11 +10,9 @@ class TagSeeder extends Seeder
     public function run(): void
     {
         $tags = [
-            'Urgente',
-            'Mensual',
-            'Hormiga',
-            'Trabajo',
-            'Compartido',
+             'Urgente', 'Capricho', 'Hormiga',
+             'Fijo','Subscipcion', 'Rembolsable',
+             'Universidad','Trabajo', 'Ocio'
         ];
 
         foreach ($tags as $nombre) {
