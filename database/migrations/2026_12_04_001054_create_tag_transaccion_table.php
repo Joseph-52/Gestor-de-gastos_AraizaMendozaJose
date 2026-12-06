@@ -13,7 +13,10 @@ return new class extends Migration
     {
         Schema::create('tag_transaccion', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('transaccion_id')->constrained('transaccions')->cascadeOnDelete();
+            $table->foreignId('tag_id')->constrained('tags')->cascadeOnDelete();
             $table->timestamps();
+            $table->unique(['transaccion_id', 'tag_id']);
         });
     }
 
