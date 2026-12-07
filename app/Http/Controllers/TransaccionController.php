@@ -1,7 +1,8 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Mail\EnviarResumen; 
+use Illuminate\Support\Facades\Mail;
 use App\Models\Categoria;
 use App\Models\Tag;
 use App\Models\Transaccion;
@@ -168,5 +169,34 @@ class TransaccionController extends Controller
         if ($transaccion->user_id !== $request->user()->id) {
             abort(403);
         }
+    }
+    public function enviarResumen(Request $request): RedirectResponse
+    {
+        $user = $request->user();
+
+        $inicioMes = now()->startOfMonth()->toDateString();
+        $finMes = now()->endOfMonth()->toDateString();
+
+        $gastos = Transaccion::query()
+            ->with(['categoria', 'tags'])
+            ->where('user_id', $user->id)
+            ->whereBetween('fecha', [$inicioMes, $finMes])
+            ->orderBy('fecha')
+            ->get();
+
+        $total = $gastos->sum(fn (Transaccion $gasto): float => (float) $gasto->monto);
+
+        Mail::to($user->email)->send(
+            new EnviarResumen(
+                user: $user,
+                gastos: $gastos,
+                totalFormateado: number_format($total, 2),
+                etiquetaMes: now()->translatedFormat('F Y'),
+            )
+        );
+
+        return redirect()
+            ->route('dashboard')
+            ->with('status', 'Resumen mensual enviado a tu correo.');
     }
 }

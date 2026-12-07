@@ -31,7 +31,7 @@
                         <th class="px-4 py-3">Categoría</th>
                         <th class="px-4 py-3">Forma de pago</th>
                         <th class="px-4 py-3 text-right">Monto</th>
-                        <th class="px-4 py-3 text-right">Acciones</th>
+                        <th class="px-4 py-3 text-right">Opciones</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-zinc-200 dark:divide-zinc-700">
